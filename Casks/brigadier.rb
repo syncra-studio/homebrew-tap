@@ -22,7 +22,6 @@ cask "brigadier" do
 
   zap trash: [
     "~/Library/Application Support/ai.brigadier.app",
-    "~/Library/Application Support/Brigadier",
     "~/Library/Caches/ai.brigadier.app",
     "~/Library/HTTPStorages/ai.brigadier.app",
     "~/Library/HTTPStorages/ai.brigadier.app.binarycookies",

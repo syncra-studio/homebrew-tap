@@ -4,7 +4,7 @@
 brew install --cask syncra-studio/tap/brigadier
 ```
 
-[Brigadier](https://github.com/syncra-studio/brigadier-ai) runs Claude Code and Codex as one team on
+[Brigadier](https://github.com/syncra-studio/brigadier) runs Claude Code and Codex as one team on
 your Mac. macOS 14 or later, Apple silicon or Intel. The app updates itself once installed.
 
 Uninstall with `brew uninstall --cask brigadier`; `brew uninstall --zap --cask brigadier` also

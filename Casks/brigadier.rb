@@ -1,10 +1,13 @@
 cask "brigadier" do
-  version "0.1.0-alpha"
-  sha256 "73434b625e73bfcc79e7ebf9363d6deb9d19f3f979c0008e57b063a2446f085b"
+  arch arm: "arm64", intel: "x64"
 
-  url "https://github.com/syncra-studio/brigadier/releases/download/v#{version}/Brigadier-#{version}-universal.dmg"
+  version "0.2.0"
+  sha256 arm:   "REPLACE_WITH_ARM64_DMG_SHA256",
+         intel: "REPLACE_WITH_X64_DMG_SHA256"
+
+  url "https://github.com/syncra-studio/brigadier/releases/download/v#{version}/Brigadier-#{version}-#{arch}.dmg"
   name "Brigadier"
-  desc "Runs Claude Code and Codex as one team"
+  desc "Runs your coding CLIs as one team"
   homepage "https://github.com/syncra-studio/brigadier"
 
   livecheck do
@@ -18,16 +21,26 @@ cask "brigadier" do
 
   app "Brigadier.app"
 
-  uninstall quit: "ai.brigadier.app"
+  uninstall quit: "sh.brigadier.app"
 
+  # Never ~/Library/Application Support/Brigadier: it holds the sessions and work [D164].
+  # The ai.brigadier.app paths are the 0.1.0 alpha's.
   zap trash: [
     "~/Library/Application Support/ai.brigadier.app",
     "~/Library/Caches/ai.brigadier.app",
+    "~/Library/Caches/brigadier-updater",
+    "~/Library/Caches/sh.brigadier.app",
+    "~/Library/Caches/sh.brigadier.app.ShipIt",
     "~/Library/HTTPStorages/ai.brigadier.app",
     "~/Library/HTTPStorages/ai.brigadier.app.binarycookies",
+    "~/Library/HTTPStorages/sh.brigadier.app",
+    "~/Library/HTTPStorages/sh.brigadier.app.binarycookies",
     "~/Library/Logs/ai.brigadier.app",
+    "~/Library/Logs/Brigadier",
     "~/Library/Preferences/ai.brigadier.app.plist",
+    "~/Library/Preferences/sh.brigadier.app.plist",
     "~/Library/Saved Application State/ai.brigadier.app.savedState",
+    "~/Library/Saved Application State/sh.brigadier.app.savedState",
     "~/Library/WebKit/ai.brigadier.app",
   ]
 end

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Fills Casks/brigadier.rb's version and both sha256s from a published release's signed SHA256SUMS.
+# Usage: scripts/bump-brigadier 0.2.0   (needs gpg with the release key imported, and curl)
+set -euo pipefail
+v=${1:?usage: scripts/bump-brigadier <version>}
+base="https://github.com/syncra-studio/brigadier/releases/download/v$v"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+curl -fsSL -o "$tmp/SHA256SUMS" "$base/SHA256SUMS"
+curl -fsSL -o "$tmp/SHA256SUMS.asc" "$base/SHA256SUMS.asc"
+gpg --verify "$tmp/SHA256SUMS.asc" "$tmp/SHA256SUMS"
+sum() { awk -v f="Brigadier-$v-$1.dmg" '$2 == f || $2 == "*" f { print $1 }' "$tmp/SHA256SUMS" | grep -E '^[0-9a-f]{64}$'; }
+arm=$(sum arm64) intel=$(sum x64)
+cd "$(dirname "$0")/.."
+sed -i.bak -E \
+  -e "s/^  version \".*\"/  version \"$v\"/" \
+  -e "s/^(  sha256 arm: +)\"[^\"]*\"/\1\"$arm\"/" \
+  -e "s/^( +intel: +)\"[^\"]*\"/\1\"$intel\"/" Casks/brigadier.rb
+rm Casks/brigadier.rb.bak
+grep -E 'version|arm:|intel:' Casks/brigadier.rb

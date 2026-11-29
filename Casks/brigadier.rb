@@ -21,7 +21,15 @@ cask "brigadier" do
 
   app "Brigadier.app"
 
-  uninstall quit: "sh.brigadier.app"
+  # The daemon's launchd job is ai.brigadier.daemon.<hash of the data folder>. Stopped after quit,
+  # because an open app starts it again; sessions run in processes of their own and keep going.
+  # Every ai.brigadier.daemon.* job stops, a developer's dev daemons too.
+  uninstall quit:   "sh.brigadier.app",
+            script: {
+              executable: "/bin/sh",
+              args:       ["-c", "launchctl list | awk '$3 ~ /^ai[.]brigadier[.]daemon[.]/ {print $3}' | " \
+                                 "while read -r job; do launchctl bootout \"gui/$(id -u)/$job\"; done"],
+            }
 
   # Never ~/Library/Application Support/Brigadier: it holds the sessions and work [D164].
   # The ai.brigadier.app paths are the 0.1.0 alpha's.

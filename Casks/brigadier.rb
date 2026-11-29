@@ -2,8 +2,8 @@ cask "brigadier" do
   arch arm: "arm64", intel: "x64"
 
   version "0.2.0"
-  sha256 arm:   "REPLACE_WITH_ARM64_DMG_SHA256",
-         intel: "REPLACE_WITH_X64_DMG_SHA256"
+  sha256 arm:   "8f6cd0dcd3ccc1a17fd6b73e8c20c852488f39bb601dc9655727c0c47d938561",
+         intel: "dc62743330324c6b3eb31aee1c0d61e99ebd82cb32b7d38505d261961b069e7a"
 
   url "https://github.com/syncra-studio/brigadier/releases/download/v#{version}/Brigadier-#{version}-#{arch}.dmg"
   name "Brigadier"

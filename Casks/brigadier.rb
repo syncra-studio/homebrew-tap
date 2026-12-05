@@ -1,9 +1,9 @@
 cask "brigadier" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.1.1"
-  sha256 arm:   "f785dff21374c556c3fecae9690cd7c07461aad14ff50d408e2dddf6bdc9aade",
-         intel: "fd993d1c21210f9c5be3852f21cf6034036966200e230a2afb70b88ac939a872"
+  version "0.1.5"
+  sha256 arm:   "cf3ff90ed0b928497ef9852ca8858c2f147fd1d49165a57c8f83071d6bad527f",
+         intel: "0a19e3bd46c08dfc6886aa6ba17f712c5ee0e67796b05c00bb3b21e6b4a58528"
 
   url "https://github.com/syncra-studio/brigadier/releases/download/v#{version}/Brigadier-#{version}-#{arch}.dmg"
   name "Brigadier"
@@ -27,8 +27,14 @@ cask "brigadier" do
   uninstall quit:   "sh.brigadier.app",
             script: {
               executable: "/bin/sh",
-              args:       ["-c", "launchctl list | awk '$3 ~ /^ai[.]brigadier[.]daemon[.]/ {print $3}' | " \
-                                 "while read -r job; do launchctl bootout \"gui/$(id -u)/$job\"; done"],
+              args:       [
+                "-c",
+                "launchctl list | awk '$3 ~ /^ai[.]brigadier[.]daemon[.]/ {print $3}' | " \
+                "while read -r job; do launchctl bootout \"gui/$(id -u)/$job\"; done && " \
+                "exec \"$1\" uninstall-cleanup",
+                "--",
+                "#{appdir}/Brigadier.app/Contents/Resources/bin/brigadier",
+              ],
             }
 
   # Never ~/Library/Application Support/Brigadier: it holds the sessions and work [D164].
